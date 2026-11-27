@@ -39,3 +39,20 @@
 - `Frontend/data/socialai.sqlite` (client data) is gitignored and was **not** published.
   `Frontend/.env` (Supabase project ref + publishable anon key — public by design, no service
   role key) and the client xlsx/docx files were published on the user's explicit instruction.
+
+## Credential isolation + README (2026-11-27, commit `5e14104`)
+- Full scan (tracked files, every git object, env files, all SQLite DBs) found **no provider keys
+  anywhere in git**. Keys live only in `Frontend/data/secrets.json`, DPAPI-encrypted and gitignored.
+  DBs store only `has_api_key` / `api_key_hint`. `service_role` in `0000_planner_core.sql` is a
+  Postgres role name, not a credential.
+- `Frontend/.env` held the Supabase project ref + `sb_publishable_…` key (public-by-design
+  client key, no `sb_secret_`/JWT). It is now **untracked and gitignored**; the file stays on disk
+  so the running app is unaffected. `Frontend/.env.example` documents the vars with placeholders.
+- `Frontend/supabase/config.toml` now has `project_id = "socialai-studio"` instead of the real ref.
+- `Frontend/.gitignore` also ignores `.env*`, `*.sqlite-wal`, `*.sqlite-shm`, `*.sqlite-journal`.
+- The Supabase client (`src/integrations/supabase/client.ts`) is a lazy Proxy that nothing imports,
+  so a fresh clone without `.env` works fine.
+- Pushed `2cf8b1b..5e14104` (fast-forward) to `origin/main`; `origin/rishu.dev` kept in sync.
+  GitHub reports **0 open secret-scanning alerts**.
+- Repo metadata: description + 11 topics set via `gh api -X PATCH` / `-X PUT …/topics`.
+- `anuranjan/*` was **not** updated with this commit (still at `2cf8b1b` / merge `e2ef8d0`).
