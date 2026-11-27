@@ -18,3 +18,24 @@
   layout-guard findings at a 959px viewport. Wider breakpoints were not measured.
   The automated browser can navigate and snapshot but does **not** deliver real clicks
   (`Prev`/`list`/`hide` had no effect), so UI flows must be verified another way.
+
+## Publishing (2026-11-20)
+- The folder was not a git repo; it was initialised with `git init -b rishu.dev` and one root
+  commit `2cf8b1b` (246 files, 5.4 MB).
+- `origin`   = https://github.com/RishuBurnwal/Social-Media-Automation.git (public). `rishu.dev`
+  was its first branch; `main` now exists at the same commit (`2cf8b1b`) and is the **default**
+  branch (`gh api -X PATCH repos/RishuBurnwal/Social-Media-Automation -f default_branch=main`).
+- `anuranjan` = https://github.com/anuranjanverma/social-media-automation.git (public, `main`
+  already existed; `rishu.dev` is pushed alongside it).
+- Its `main` held one unrelated commit (`b5e409c`, Anuranjan Verma, README only). On the user's
+  choice it was **merged, never forced**: an isolated `git worktree` (so the live working folder
+  and the running app were untouched) merged `rishu.dev` with `--allow-unrelated-histories`,
+  kept our README for the `add/add` conflict, and pushed `main-merge:main` as a plain
+  fast-forward `b5e409c..e2ef8d0`. Their commit is preserved; the merged tree equals `rishu.dev`'s
+  tree (`21b9f194`). Worktree and temp branch were removed afterwards.
+- Both pushes authenticated through the already-logged-in `gh` CLI with
+  `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push …`
+  so no global git config was touched and no token was written into the remote URL.
+- `Frontend/data/socialai.sqlite` (client data) is gitignored and was **not** published.
+  `Frontend/.env` (Supabase project ref + publishable anon key — public by design, no service
+  role key) and the client xlsx/docx files were published on the user's explicit instruction.

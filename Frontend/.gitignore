@@ -7,6 +7,11 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Environment files — never commit real values
+.env
+.env.*
+!.env.example
+
 node_modules
 dist
 dist-ssr
@@ -39,3 +44,8 @@ data/legacy/*
 __pycache__/
 *.pyc
 TEST_EVIDENCE/auth-state*
+
+# SQLite sidecar / temp artifacts
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
